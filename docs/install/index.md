@@ -17,4 +17,4 @@ The same connect command covers Claude Desktop, Codex, Cursor, VS Code, Windsurf
 
 ## Where state lives
 
-The default folder is ~/Library/Application Support/VMBridge. Set VMBRIDGE_HOME to move it. PARALLELS_MCP_HOME still works. On first launch an older Application Support folder is moved here, including the license file, so the trial clock is not reset. If that move fails, the older folder is still used.
+The default folder is ~/Library/Application Support/VMBridge. Set VMBRIDGE_HOME to move it. PARALLELS_MCP_HOME still works. On first launch an older Application Support folder is moved here. If that move fails, the older folder is still used.

@@ -28,15 +28,13 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BASE = "https://vmbridge.app"
 ALTERNATE_BASE = "https://vmbridge.pages.dev"
 GSC_PLACEHOLDER = "REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN"
-DEFAULT_CHECKOUT = "https://buy.polar.sh/polar_cl_xQ7772UMU2C5OTxywIp6Sr75YFJqRNYjm1iIW0sAEL8"
 X_URL = "https://x.com/vmbridgeapp"
-GITHUB_ORG_URL = "https://github.com/vmbridgeapp"
+REPO_URL = "https://github.com/AlexmChadwick/vmbridge"
 TRADEMARK = (
     "Parallels is a registered trademark of Parallels International GmbH. "
     "VMBridge is not affiliated with or endorsed by Parallels."
 )
-PRICE = "9.99"
-UPDATED = "2026-10-13"
+UPDATED = "2026-12-17"
 
 # 5x7 glyphs. Rows are left to right, "1" is ink.
 _GLYPHS: dict[str, tuple[str, ...]] = {
@@ -91,15 +89,9 @@ def site_base(explicit: str | None = None) -> str:
     return raw.rstrip("/")
 
 
-def checkout_url() -> str:
-    return (
-        os.environ.get("VMBRIDGE_CHECKOUT_URL", "").strip()
-        or os.environ.get("GUEST_VM_AGENTS_CHECKOUT_URL", "").strip()
-        or DEFAULT_CHECKOUT
-    )
-
-
 def abs_url(base: str, path: str) -> str:
+    if path == "404":
+        return base + "/404.html"
     if path in {"", "/"}:
         return base + "/"
     return base + "/" + path.strip("/") + "/"
@@ -240,7 +232,7 @@ def write_og(path: Path) -> None:
         (268, 5, "FOR PARALLELS DESKTOP", muted),
         (360, 6, "LET YOUR AI AGENT DRIVE", cream),
         (430, 6, "PARALLELS DESKTOP VMS", cream),
-        (520, 5, "$9.99 ONCE  ·  7-DAY TRIAL", gold),
+        (520, 5, "FREE AND OPEN SOURCE  ·  MIT", gold),
     ]
     for y, scale, text, color in lines:
         _blit(buf, width, height, text, _centered(text, width, scale), y, scale, color)
@@ -332,10 +324,6 @@ Give an agent a Parallels Desktop virtual machine. The host needs macOS 14 or la
 
 Download the DMG from the VMBridge site, drag VMBridge to Applications, and open it. The app includes the command at `/Applications/VMBridge.app/Contents/Resources/cli/vmbridge`. `parallels-pro-mcp` and `guest-vm-agents` are aliases for the same command.
 
-## Start the trial
-
-Open VMBridge. The 7-day full-featured trial starts at first launch on that Mac. The price after the trial is $9.99 once. Buy opens the Polar checkout.
-
 ## Connect Claude Code, Codex, or Cursor
 
 ```
@@ -374,27 +362,7 @@ The same connect command covers Claude Desktop, Codex, Cursor, VS Code, Windsurf
 
 ## Where state lives
 
-The default folder is ~/Library/Application Support/VMBridge. Set VMBRIDGE_HOME to move it. PARALLELS_MCP_HOME still works. On first launch an older Application Support folder is moved here, including the license file, so the trial clock is not reset. If that move fails, the older folder is still used.
-""",
-    "trial-and-license": """# Trial and license
-
-VMBridge is a one-time purchase of $9.99 with a 7-day full-featured free trial. The trial starts at first launch on that Mac. It is stored in license.json in Application Support. Deleting that file alone does not reset the trial: the earliest start is also kept in a hidden .trial-origin file and in the preference VMBridgeTrialStartedAt. Setting the clock back does not extend it.
-
-## After you buy
-
-A license key is activated with Polar's customer-portal license-key API. No API token is shipped in the app. After a successful check, the app keeps working offline for 14 days.
-
-## Store settings
-
-These public identifiers are the defaults. Environment variables override them. They are not secrets.
-
-- Polar organization id e1d27794-4788-4325-8d9c-399c4814fdb3
-- Checkout https://buy.polar.sh/polar_cl_xQ7772UMU2C5OTxywIp6Sr75YFJqRNYjm1iIW0sAEL8
-- A license key looks like VMB-<key>. It can be active on 3 machines. It does not expire.
-
-VMBRIDGE_CHECKOUT_URL and VMBRIDGE_POLAR_ORGANIZATION_ID override the defaults. GUEST_VM_AGENTS_CHECKOUT_URL still works for the checkout URL.
-
-A key whose organization id does not match is rejected. Set VMBRIDGE_POLAR_ORGANIZATION_ID to 0 or placeholder to skip that check. The end user license is available on the EULA page and inside the app. The seller is Chadwick Labs, an individual seller in the United States. Polar Software, Inc. is the merchant of record. Support is support@vmbridge.app. Governing law is the State of Connecticut, United States.
+The default folder is ~/Library/Application Support/VMBridge. Set VMBRIDGE_HOME to move it. PARALLELS_MCP_HOME still works. On first launch an older Application Support folder is moved here. If that move fails, the older folder is still used.
 """,
     "mcp-tools": """# MCP tools for a Parallels Desktop VM
 
@@ -507,7 +475,7 @@ def pages() -> list[dict[str, object]]:
     faqs = [
         (
             "What is VMBridge?",
-            "VMBridge is a macOS app for Parallels Desktop. It gives an AI agent a virtual machine as its own computer over MCP: screen, keyboard, mouse, commands, files, and snapshots. The price is $9.99 once, with a 7-day full-featured free trial.",
+            "VMBridge is a macOS app for Parallels Desktop. It gives an AI agent a virtual machine as its own computer over MCP: screen, keyboard, mouse, commands, files, and snapshots. VMBridge is free and open source under the MIT License.",
         ),
         (
             "Does VMBridge replace Parallels Desktop?",
@@ -518,8 +486,8 @@ def pages() -> list[dict[str, object]]:
             "Run vmbridge connect claude-code on the Mac. Claude Code then talks to the VMBridge MCP server. The agent sees the guest screen and uses the guest keyboard and mouse. It does not drive your Mac desktop.",
         ),
         (
-            "What does the $9.99 purchase include?",
-            "A one-time license key for VMBridge, not a subscription. It can be active on 3 machines and does not expire. The 7-day trial is full-featured and starts at first launch. A validated key keeps working for 14 days without reaching the license server.",
+            "Where can I find the source code?",
+            f"VMBridge is free and open source under the MIT License. Browse the code, report issues, and contribute at {REPO_URL}.",
         ),
         (
             "How is VMBridge different from standalone agent VM apps?",
@@ -531,7 +499,7 @@ def pages() -> list[dict[str, object]]:
         ),
         (
             "What leaves this Mac?",
-            "The app does not include an analytics or crash-reporting SDK. Activating a license key sends that key, a label (this Mac's name and a short random id VMBridge creates when first run), and the Polar organization id to api.polar.sh. Validating or deactivating sends the key, the organization id, and an activation id. Creating a Linux or macOS guest can download an install image from that distribution's publisher or a mirror it redirects to, or an IPSW from Apple. When Sparkle.framework is embedded, the app also fetches its update feed. Sign-in passwords stay in a private file on this Mac and are not returned by tools or written to the activity log.",
+            "VMBridge runs locally. Connected agents receive tool results. Guest installation can download images from the operating system publisher. Builds with Sparkle can check https://vmbridge.app/appcast.xml for updates. VMBridge includes no analytics or crash reporting service.",
         ),
     ]
     home_faqs = faqs[:3]
@@ -541,7 +509,7 @@ def pages() -> list[dict[str, object]]:
             "nav": "VMBridge",
             "in_nav": False,
             "title": "VMBridge for Parallels Desktop: let your AI agent drive VMs",
-            "description": "Let your AI agent drive Parallels Desktop VMs. VMBridge is an MCP server for macOS 14 or later. $9.99 one-time, with a 7-day full-featured free trial. Works with Claude Code, Codex, and Cursor.",
+            "description": "Let your AI agent drive Parallels Desktop VMs. VMBridge is an MCP server for macOS 14 or later. Free and open source under the MIT License. Works with Claude Code, Codex, and Cursor.",
             "h1": "Let your AI agent drive Parallels Desktop VMs",
             "kind": "home",
             "faqs": home_faqs,
@@ -587,21 +555,11 @@ def pages() -> list[dict[str, object]]:
             "lead": "VMBridge exposes Parallels Desktop virtual machines to AI agents over MCP.",
         },
         {
-            "slug": "pricing",
-            "nav": "Pricing",
-            "in_nav": True,
-            "title": "VMBridge pricing",
-            "description": "VMBridge is a $9.99 one-time purchase for macOS, with a 7-day full-featured free trial. It is not a subscription. A license key is checked with Polar.",
-            "h1": "Pricing",
-            "kind": "pricing",
-            "lead": "VMBridge is sold as a one-time purchase of $9.99, with a 7-day full-featured free trial.",
-        },
-        {
             "slug": "faq",
             "nav": "FAQ",
             "in_nav": True,
             "title": "VMBridge FAQ",
-            "description": "Answers about VMBridge for Parallels Desktop: the MCP server, the $9.99 license, the 7-day trial, Claude Code, the DMG, privacy, and feature comparison.",
+            "description": "Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.",
             "h1": "Questions about VMBridge",
             "kind": "faq",
             "faqs": faqs,
@@ -611,7 +569,7 @@ def pages() -> list[dict[str, object]]:
             "nav": "Docs",
             "in_nav": True,
             "title": "VMBridge docs",
-            "description": "Install VMBridge, connect an MCP agent, and read the trial rules. The same pages are plain Markdown for people and for answer engines.",
+            "description": "Install VMBridge, connect an MCP agent, and explore the tools. The same pages are plain Markdown for people and for answer engines.",
             "h1": "Docs",
             "kind": "docs",
         },
@@ -620,17 +578,8 @@ def pages() -> list[dict[str, object]]:
             "nav": "Privacy",
             "in_nav": False,
             "title": "VMBridge privacy policy",
-            "description": "What VMBridge stores on the Mac, and what a license check sends to Polar. No analytics SDK is included.",
+            "description": "What VMBridge stores locally, how agents connect, and how optional updates work.",
             "h1": "Privacy policy",
-            "kind": "legal",
-        },
-        {
-            "slug": "eula",
-            "nav": "EULA",
-            "in_nav": False,
-            "title": "VMBridge end user license",
-            "description": "VMBridge is sold by Chadwick Labs. Polar Software, Inc. is the merchant of record. Support is support@vmbridge.app.",
-            "h1": "End user license",
             "kind": "legal",
         },
         {
@@ -652,7 +601,7 @@ def organization(base: str) -> dict[str, object]:
         "url": base + "/",
         "description": "VMBridge for Parallels Desktop. An MCP server and macOS app that lets an AI agent drive a virtual machine.",
         "logo": base + "/assets/icon.png",
-        "sameAs": [X_URL, GITHUB_ORG_URL],
+        "sameAs": [X_URL, REPO_URL],
     }
 
 
@@ -665,13 +614,8 @@ def software(base: str) -> dict[str, object]:
         "url": base + "/",
         "image": base + "/assets/og.png",
         "description": "VMBridge for Parallels Desktop. MCP server that gives an AI agent a virtual machine: screen, keyboard, mouse, commands, files, and snapshots.",
-        "offers": {
-            "@type": "Offer",
-            "price": PRICE,
-            "priceCurrency": "USD",
-            "url": checkout_url(),
-            "description": "One-time purchase of $9.99 with a 7-day full-featured free trial. Not a subscription.",
-        },
+        "license": REPO_URL + "/blob/main/LICENSE",
+        "isAccessibleForFree": True,
     }
 
 
@@ -700,7 +644,7 @@ def graph_for(base: str, page: dict[str, object]) -> dict[str, object]:
         organization(base),
         breadcrumb(base, slug, str(page["h1"])),
     ]
-    if page["kind"] in {"home", "pricing"}:
+    if page["kind"] == "home":
         nodes.append(software(base))
     faqs = page.get("faqs")
     if page.get("kind") == "faq" and isinstance(faqs, list) and faqs:
@@ -743,7 +687,7 @@ def article_body(page: dict[str, object]) -> str:
 <h2>Which guests?</h2>
 <p>Linux, Windows, and macOS guests that Parallels Desktop can run. Pass <code>vm</code> when more than one VM is on. An agent inside a VM can only see its own VM. Its token is refused from any other address, including a clone.</p>
 <h2>What stays on the Mac?</h2>
-<p>The menu-bar app shows when an agent is working. Settings hold the trial and the license key. Sign-in passwords stay in a private file on this Mac. Files an agent sends you land in ~/Downloads/From VMs.</p>
+<p>The menu-bar app shows when an agent is working. Sign-in passwords stay in a private file on this Mac. Files an agent sends you land in ~/Downloads/From VMs.</p>
 """
     return ""
 
@@ -771,33 +715,16 @@ def compare_body() -> str:
 """
 
 
-def cta_block(base: str, checkout: str, version: str) -> str:
+def cta_block(base: str, version: str) -> str:
     return f"""
 <div class="cta">
 <a class="button" href="{esc(base)}/vmbridge-{esc(version)}.dmg">Download DMG</a>
-<a class="button ghost" href="{esc(checkout)}">Buy for $9.99</a>
+<a class="button ghost" href="{esc(REPO_URL)}">View on GitHub</a>
 </div>
-<p class="fine">Download the notarized DMG from this site. Buy opens the Polar checkout.</p>
 """
 
 
-def pricing_body(base: str, checkout: str, version: str) -> str:
-    return f"""
-<p>The price is <strong>$9.99 USD, paid once</strong>. It is not a subscription. A full-featured trial lasts <strong>7 days</strong> from the first launch on that Mac.</p>
-{cta_block(base, checkout, version)}
-<ul>
-<li>The trial clock is stored in license.json in Application Support. Deleting that file alone does not reset the trial: the earliest start is also kept in a hidden .trial-origin file and in the preference VMBridgeTrialStartedAt.</li>
-<li>Setting the clock forward past the trial, then back, leaves the trial expired.</li>
-<li>After a license key validates, the app keeps working for 14 days if the license server cannot be reached, as long as the key was active.</li>
-<li>Keys are activated with Polar. The app does not ship an API token.</li>
-<li>You need macOS 14 or later and Parallels Desktop Pro or Business.</li>
-</ul>
-<p>The checkout is the VMBridge Polar link. A license key looks like VMB-&lt;key&gt;, can be active on 3 machines, and does not expire. <code>VMBRIDGE_CHECKOUT_URL</code> and <code>VMBRIDGE_POLAR_ORGANIZATION_ID</code> still override those defaults. A key is refused when its organization id does not match.</p>
-<p>The end user license is the <a href="../eula/">EULA</a>. The seller is Chadwick Labs, an individual seller in the United States. Polar Software, Inc. is the merchant of record. Support is support@vmbridge.app. Governing law is the State of Connecticut, United States.</p>
-"""
-
-
-def home_body(base: str, checkout: str, version: str) -> str:
+def home_body(base: str, version: str) -> str:
     features = [
         (
             "Screen and input",
@@ -824,10 +751,9 @@ def home_body(base: str, checkout: str, version: str) -> str:
 <ul class="facts">
 <li>macOS 14 or later</li>
 <li>Parallels Desktop Pro or Business</li>
-<li>$9.99 once</li>
-<li>7-day full-featured free trial</li>
+<li>Free &amp; Open Source (MIT)</li>
 </ul>
-{cta_block(base, checkout, version)}
+{cta_block(base, version)}
 <figure class="demo">
 <div class="poster" role="img" aria-label="Demo video placeholder. A walkthrough of an agent driving a Parallels Desktop virtual machine has not been published.">
 <div class="chrome" aria-hidden="true"><span></span><span></span><span></span><b>VMBridge</b></div>
@@ -861,7 +787,6 @@ def home_body(base: str, checkout: str, version: str) -> str:
 <li><a href="claude-code-control-a-vm/">Claude Code control a VM</a></li>
 <li><a href="ai-agent-virtual-machine-mac/">AI agent virtual machine on a Mac</a></li>
 <li><a href="comparison/">Feature comparison</a></li>
-<li><a href="pricing/">Pricing</a></li>
 <li><a href="privacy/">Privacy policy</a></li>
 </ul>
 """
@@ -875,25 +800,16 @@ def legal_body(slug: str) -> str:
 <p>The app does not include an analytics product, a telemetry pipeline, or a crash reporter such as Sentry. Pages on this website are static files. They do not set a cookie and they do not load a third-party script.</p>
 <h2>What stays on the Mac</h2>
 <ul>
-<li>Trial state is stored in a license file under ~/Library/Application Support/VMBridge. On first launch an older Application Support folder is moved there, including the license file, so the trial clock is not reset. If that move fails, the older folder is still used.</li>
-<li>A guest sign-in password is stored in a private file in that same folder. Tools do not return that password. The activity log records that a sign-in ran, not the secret.</li>
+<li>A guest sign-in password is stored in a private file under ~/Library/Application Support/VMBridge by default. Tools do not return that password. The activity log records that a sign-in ran, not the secret.</li>
 <li>The activity log records tool calls. Typed text and passwords are not written into it.</li>
 <li>Files an agent sends to the Mac land in ~/Downloads/From VMs.</li>
 </ul>
 <h2>What is sent off the Mac</h2>
-<p>Activating, validating, or deactivating a license key sends a request to api.polar.sh, run by Polar, the merchant of record. The request contains the license key, the Polar organization id, and either an activation id or a label for the Mac. On first activation the label is the product name, a name for the Mac, and the first 8 characters of a random id VMBridge creates when first run. The Mac app uses the computer name from Sharing settings, which often includes the owner's name, for example &quot;VMBridge (Jane's MacBook Pro/abcdefgh)&quot;. If no computer name is set, it uses the hostname. The command-line tool uses the Mac's hostname. Later checks send the key with the activation id, or with that label or the product name when no activation id is stored. The app does not ship an API token. A key is accepted only when its organization id matches VMBridge.</p>
-<p>The Buy button in the app and on the website opens Polar's checkout page in your browser. The app does not send your license key to the checkout.</p>
 <p>Creating a Linux or macOS guest can download an install image from the distribution's publisher (releases.ubuntu.com, cdimage.ubuntu.com, fedoraproject.org, download.fedoraproject.org, cdimage.debian.org, or cdimage.kali.org, and the mirrors those publishers redirect to) or an IPSW from Apple (mesu.apple.com and Apple's download servers), because that is how <code>vm_create</code> obtains install media. That download is the guest image, not a VMBridge account.</p>
-<p>A build that includes automatic updates checks the VMBridge update feed and downloads the signed update from it. A build without automatic updates does not make those requests.</p>
+<p>Builds with Sparkle can check https://vmbridge.app/appcast.xml for updates and download signed updates.</p>
 <h2>Inside a virtual machine</h2>
 <p>An agent running inside a guest uses a token that the daemon accepts only from that VM's addresses. The daemon listens on 127.0.0.1 and on the Parallels Shared and Host-Only networks. It does not listen on every interface unless you set that bind address yourself.</p>
 """
-    if slug == "eula":
-        resource = ROOT / "macos/Sources" / ("Parallels" + "ProMCP") / "Resources/EULA.txt"
-        text = resource.read_text(encoding="utf-8")
-        paragraphs = re.split(r"\n\s*\n", text.strip())
-        rendered = "\n".join(f"<p>{esc(paragraph).replace(chr(10), '<br>')}</p>" for paragraph in paragraphs)
-        return "<p>The same end user license text is inside the app in Settings, Acknowledgements and Legal.</p>\n" + rendered
     return f"""
 <p>{esc(TRADEMARK)}</p>
 <p>"Parallels Desktop" names the hypervisor VMBridge drives. It is not part of the product name. The product name is VMBridge. The tagline is "for Parallels Desktop".</p>
@@ -905,7 +821,6 @@ def docs_index() -> str:
     items = [
         ("quickstart", "Quickstart", "Install, connect Claude Code, Codex, or Cursor, and stop the agent."),
         ("install", "Install", "The vmbridge command and where settings are stored."),
-        ("trial-and-license", "Trial and license", "The 7-day trial, the $9.99 key, and the store settings."),
         ("mcp-tools", "MCP tools", "What an agent can call, and what VMBridge does not do."),
     ]
     lis = []
@@ -943,7 +858,7 @@ def layout(base: str, page: dict[str, object], body: str, gsc: str, depth: int) 
     gsc_meta = f'<meta name="google-site-verification" content="{esc(gsc)}">'
     og = base + "/assets/og.png"
     legal = []
-    for item_slug, label in (("privacy", "Privacy"), ("eula", "EULA"), ("trademark", "Trademark")):
+    for item_slug, label in (("privacy", "Privacy"), ("trademark", "Trademark")):
         legal.append(f'<a href="{esc(prefix + item_slug + "/")}">{label}</a>')
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -998,9 +913,9 @@ def layout(base: str, page: dict[str, object], body: str, gsc: str, depth: int) 
 </main>
 <footer>
 <nav aria-label="Legal">{' '.join(legal)}</nav>
-<p><a href="{esc(X_URL)}">@vmbridgeapp</a> on X. Public GitHub organization <a href="{esc(GITHUB_ORG_URL)}">vmbridgeapp</a>.</p>
+<p><a href="{esc(REPO_URL)}">View on GitHub</a> · <a href="{esc(X_URL)}">@vmbridgeapp</a> on X</p>
 <p>{esc(TRADEMARK)}</p>
-<p>Upstream portions of the software are MIT-licensed, copyright Jarod Wong. The commercial terms are the end user license. The seller is Chadwick Labs. Polar Software, Inc. is the merchant of record. Support is support@vmbridge.app. Governing law is the State of Connecticut, United States.</p>
+<p>VMBridge is free and open source under the <a href="{esc(REPO_URL)}/blob/main/LICENSE">MIT License</a>. Copyright © 2026 Chadwick Labs. Upstream code © 2026 Jarod Wong.</p>
 </footer>
 <script>
 (function(){{
@@ -1147,7 +1062,7 @@ def llms_txt(base: str) -> str:
     lines = [
         "# VMBridge",
         "",
-        "> VMBridge is a macOS app for Parallels Desktop. It is an MCP server that gives an AI agent a virtual machine: screen, keyboard, mouse, commands, files, and snapshots. The price is $9.99 USD once, with a 7-day full-featured free trial. Governing law is the State of Connecticut, United States. " + TRADEMARK,
+        "> VMBridge is a free, open-source MCP server for Parallels Desktop on macOS. Agents can use a virtual machine with screen, keyboard, mouse, files, commands and snapshots. " + TRADEMARK,
         "",
         "The command is `vmbridge`. `parallels-pro-mcp` and `guest-vm-agents` are aliases. Default site: "
         + DEFAULT_BASE
@@ -1165,9 +1080,9 @@ def llms_txt(base: str) -> str:
         "## Docs (Markdown)",
         f"- [Quickstart]({abs_url(base, 'docs/quickstart')}index.md): install and connect an agent.",
         f"- [Install]({abs_url(base, 'docs/install')}index.md): install the vmbridge command.",
-        f"- [Trial and license]({abs_url(base, 'docs/trial-and-license')}index.md): $9.99 one-time and the 7-day trial.",
+        f"- [Source code]({REPO_URL}) under the MIT License.",
         f"- [MCP tools]({abs_url(base, 'docs/mcp-tools')}index.md): what an agent can call.",
-        f"- [Full text]({base}/llms-full.txt): quotable summary of the product, price, trial, and comparison.",
+        f"- [Full text]({base}/llms-full.txt): quotable summary of the project and its features.",
         "",
     ]
     return "\n".join(lines)
@@ -1183,7 +1098,7 @@ def llms_full(base: str) -> str:
         "",
         "Hero: Let your AI agent drive Parallels Desktop VMs.",
         "",
-        "Price: $9.99 USD, one time. Trial: 7 days, full-featured, starting at first launch. Offline use after a successful license check: 14 days. A license key can be active on 3 machines and does not expire. License checks use Polar's customer-portal license-key API and do not require an API token in the app. The default organization id is e1d27794-4788-4325-8d9c-399c4814fdb3. Checkout: https://buy.polar.sh/polar_cl_xQ7772UMU2C5OTxywIp6Sr75YFJqRNYjm1iIW0sAEL8. Keys look like VMB-<key>. A key whose organization id does not match is rejected. The seller is Chadwick Labs, an individual seller in the United States. Polar Software, Inc. is the merchant of record. Support is support@vmbridge.app. Governing law is the State of Connecticut, United States.",
+        f"VMBridge is free and open source under the MIT License. Source code and issues are at {REPO_URL}.",
         "",
         "Host requirements: macOS 14 or later, Parallels Desktop Pro or Business. The command is vmbridge. Works with Claude Code, Codex, Cursor, and other MCP clients.",
         "",
@@ -1296,7 +1211,7 @@ def filled_appcast(base: str, version: str, dmg: Path, signature: str, pubdate: 
 
 
 def current_version() -> str:
-    version = "1.0.2"
+    version = "1.1.0"
     init = ROOT / "parallels_mcp" / "__init__.py"
     for line in init.read_text(encoding="utf-8").splitlines():
         if line.startswith("__version__"):
@@ -1327,13 +1242,12 @@ def build(out: Path, base: str, gsc: str) -> None:
     (out / "llms-full.txt").write_text(llms_full(base), encoding="utf-8")
     version = current_version()
     (out / "appcast.xml").write_text(appcast(base, version), encoding="utf-8")
-    checkout = checkout_url()
 
     for page in pages():
         slug = str(page["slug"])
         kind = page["kind"]
         if kind == "home":
-            body = home_body(base, checkout, version) + "<h2>Common questions</h2>\n" + faq_html(page["faqs"])  # type: ignore[arg-type]
+            body = home_body(base, version) + "<h2>Common questions</h2>\n" + faq_html(page["faqs"])  # type: ignore[arg-type]
             depth = 0
             target = out / "index.html"
         elif kind == "faq":
@@ -1344,8 +1258,6 @@ def build(out: Path, base: str, gsc: str) -> None:
             body = f"<p class=\"lede\">{esc(str(page['lead']))}</p>\n" + compare_body()
             depth = 1
             target = out / slug / "index.html"
-        elif kind == "pricing":
-            body = f"<p class=\"lede\">{esc(str(page['lead']))}</p>\n" + pricing_body(base, checkout, version)
             depth = 1
             target = out / slug / "index.html"
         elif kind == "docs":

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VMBridge FAQ</title>
-<meta name="description" content="Answers about VMBridge for Parallels Desktop: the MCP server, the $9.99 license, the 7-day trial, Claude Code, the DMG, privacy, and feature comparison.">
+<meta name="description" content="Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.">
 <link rel="canonical" href="https://vmbridge.app/faq/">
 <meta name="theme-color" content="#0e3b32">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VMBridge">
 <meta property="og:title" content="VMBridge FAQ">
-<meta property="og:description" content="Answers about VMBridge for Parallels Desktop: the MCP server, the $9.99 license, the 7-day trial, Claude Code, the DMG, privacy, and feature comparison.">
+<meta property="og:description" content="Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.">
 <meta property="og:url" content="https://vmbridge.app/faq/">
 <meta property="og:image" content="https://vmbridge.app/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@vmbridgeapp">
 <meta name="twitter:title" content="VMBridge FAQ">
-<meta name="twitter:description" content="Answers about VMBridge for Parallels Desktop: the MCP server, the $9.99 license, the 7-day trial, Claude Code, the DMG, privacy, and feature comparison.">
+<meta name="twitter:description" content="Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.">
 <meta name="twitter:image" content="https://vmbridge.app/assets/og.png">
 <meta name="twitter:image:alt" content="VMBridge">
 <meta name="google-site-verification" content="REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN">
@@ -40,7 +40,7 @@
       "logo": "https://vmbridge.app/assets/icon.png",
       "sameAs": [
         "https://x.com/vmbridgeapp",
-        "https://github.com/vmbridgeapp"
+        "https://github.com/AlexmChadwick/vmbridge"
       ]
     },
     {
@@ -68,7 +68,7 @@
           "name": "What is VMBridge?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "VMBridge is a macOS app for Parallels Desktop. It gives an AI agent a virtual machine as its own computer over MCP: screen, keyboard, mouse, commands, files, and snapshots. The price is $9.99 once, with a 7-day full-featured free trial."
+            "text": "VMBridge is a macOS app for Parallels Desktop. It gives an AI agent a virtual machine as its own computer over MCP: screen, keyboard, mouse, commands, files, and snapshots. VMBridge is free and open source under the MIT License."
           }
         },
         {
@@ -89,10 +89,10 @@
         },
         {
           "@type": "Question",
-          "name": "What does the $9.99 purchase include?",
+          "name": "Where can I find the source code?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A one-time license key for VMBridge, not a subscription. It can be active on 3 machines and does not expire. The 7-day trial is full-featured and starts at first launch. A validated key keeps working for 14 days without reaching the license server."
+            "text": "VMBridge is free and open source under the MIT License. Browse the code, report issues, and contribute at https://github.com/AlexmChadwick/vmbridge."
           }
         },
         {
@@ -116,7 +116,7 @@
           "name": "What leaves this Mac?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The app does not include an analytics or crash-reporting SDK. Activating a license key sends that key, a label (this Mac's name and a short random id VMBridge creates when first run), and the Polar organization id to api.polar.sh. Validating or deactivating sends the key, the organization id, and an activation id. Creating a Linux or macOS guest can download an install image from that distribution's publisher or a mirror it redirects to, or an IPSW from Apple. When Sparkle.framework is embedded, the app also fetches its update feed. Sign-in passwords stay in a private file on this Mac and are not returned by tools or written to the activity log."
+            "text": "VMBridge runs locally. Connected agents receive tool results. Guest installation can download images from the operating system publisher. Builds with Sparkle can check https://vmbridge.app/appcast.xml for updates. VMBridge includes no analytics or crash reporting service."
           }
         }
       ]
@@ -133,7 +133,7 @@
 <span>VMBridge <small>for Parallels Desktop</small></span>
 </a>
 <nav aria-label="Primary">
-<a href="../comparison/">Comparison</a><a href="../pricing/">Pricing</a><a href="../faq/" aria-current="page">FAQ</a><a href="../docs/">Docs</a>
+<a href="../comparison/">Comparison</a><a href="../faq/" aria-current="page">FAQ</a><a href="../docs/">Docs</a>
 </nav>
 <button type="button" class="theme" data-theme-toggle aria-pressed="false">Theme</button>
 </header>
@@ -142,7 +142,7 @@
 <h1>Questions about VMBridge</h1>
 <section>
 <h2>What is VMBridge?</h2>
-<p>VMBridge is a macOS app for Parallels Desktop. It gives an AI agent a virtual machine as its own computer over MCP: screen, keyboard, mouse, commands, files, and snapshots. The price is $9.99 once, with a 7-day full-featured free trial.</p>
+<p>VMBridge is a macOS app for Parallels Desktop. It gives an AI agent a virtual machine as its own computer over MCP: screen, keyboard, mouse, commands, files, and snapshots. VMBridge is free and open source under the MIT License.</p>
 </section>
 <section>
 <h2>Does VMBridge replace Parallels Desktop?</h2>
@@ -153,8 +153,8 @@
 <p>Run vmbridge connect claude-code on the Mac. Claude Code then talks to the VMBridge MCP server. The agent sees the guest screen and uses the guest keyboard and mouse. It does not drive your Mac desktop.</p>
 </section>
 <section>
-<h2>What does the $9.99 purchase include?</h2>
-<p>A one-time license key for VMBridge, not a subscription. It can be active on 3 machines and does not expire. The 7-day trial is full-featured and starts at first launch. A validated key keeps working for 14 days without reaching the license server.</p>
+<h2>Where can I find the source code?</h2>
+<p>VMBridge is free and open source under the MIT License. Browse the code, report issues, and contribute at https://github.com/AlexmChadwick/vmbridge.</p>
 </section>
 <section>
 <h2>How is VMBridge different from standalone agent VM apps?</h2>
@@ -166,14 +166,14 @@
 </section>
 <section>
 <h2>What leaves this Mac?</h2>
-<p>The app does not include an analytics or crash-reporting SDK. Activating a license key sends that key, a label (this Mac&#x27;s name and a short random id VMBridge creates when first run), and the Polar organization id to api.polar.sh. Validating or deactivating sends the key, the organization id, and an activation id. Creating a Linux or macOS guest can download an install image from that distribution&#x27;s publisher or a mirror it redirects to, or an IPSW from Apple. When Sparkle.framework is embedded, the app also fetches its update feed. Sign-in passwords stay in a private file on this Mac and are not returned by tools or written to the activity log.</p>
+<p>VMBridge runs locally. Connected agents receive tool results. Guest installation can download images from the operating system publisher. Builds with Sparkle can check https://vmbridge.app/appcast.xml for updates. VMBridge includes no analytics or crash reporting service.</p>
 </section>
 </main>
 <footer>
-<nav aria-label="Legal"><a href="../privacy/">Privacy</a> <a href="../eula/">EULA</a> <a href="../trademark/">Trademark</a></nav>
-<p><a href="https://x.com/vmbridgeapp">@vmbridgeapp</a> on X. Public GitHub organization <a href="https://github.com/vmbridgeapp">vmbridgeapp</a>.</p>
+<nav aria-label="Legal"><a href="../privacy/">Privacy</a> <a href="../trademark/">Trademark</a></nav>
+<p><a href="https://github.com/AlexmChadwick/vmbridge">View on GitHub</a> · <a href="https://x.com/vmbridgeapp">@vmbridgeapp</a> on X</p>
 <p>Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.</p>
-<p>Upstream portions of the software are MIT-licensed, copyright Jarod Wong. The commercial terms are the end user license. The seller is Chadwick Labs. Polar Software, Inc. is the merchant of record. Support is support@vmbridge.app. Governing law is the State of Connecticut, United States.</p>
+<p>VMBridge is free and open source under the <a href="https://github.com/AlexmChadwick/vmbridge/blob/main/LICENSE">MIT License</a>. Copyright © 2026 Chadwick Labs. Upstream code © 2026 Jarod Wong.</p>
 </footer>
 <script>
 (function(){

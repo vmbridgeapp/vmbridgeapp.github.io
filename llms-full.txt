@@ -1,28 +1,26 @@
 # VMBridge
 
-> VMBridge is a macOS app for Parallels Desktop. It is an MCP server that gives an AI agent a virtual machine: screen, keyboard, mouse, commands, files, and snapshots. The price is $9.99 USD once, with a 7-day full-featured free trial. Governing law is the State of Connecticut, United States. Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.
+> VMBridge is a free, open-source MCP server for Parallels Desktop on macOS. Agents can use a virtual machine with screen, keyboard, mouse, files, commands and snapshots. Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.
 
 The command is `vmbridge`. `parallels-pro-mcp` and `guest-vm-agents` are aliases. Default site: https://vmbridge.app. Alternative host: https://vmbridge.pages.dev. X: @vmbridgeapp.
 
 ## Pages
-- [VMBridge for Parallels Desktop: let your AI agent drive VMs](https://vmbridge.app/): Let your AI agent drive Parallels Desktop VMs. VMBridge is an MCP server for macOS 14 or later. $9.99 one-time, with a 7-day full-featured free trial. Works with Claude Code, Codex, and Cursor.
+- [VMBridge for Parallels Desktop: let your AI agent drive VMs](https://vmbridge.app/): Let your AI agent drive Parallels Desktop VMs. VMBridge is an MCP server for macOS 14 or later. Free and open source under the MIT License. Works with Claude Code, Codex, and Cursor.
 - [MCP server for Parallels Desktop](https://vmbridge.app/mcp-server-for-parallels-desktop/): VMBridge is an MCP server for Parallels Desktop. Agents see the VM screen, type, click, run commands, and move files without touching the Mac desktop.
 - [Claude Code control a VM](https://vmbridge.app/claude-code-control-a-vm/): Use Claude Code to control a Parallels Desktop VM with VMBridge. One command connects the agent. The VM's screen, keyboard, and mouse stay inside the guest.
 - [AI agent virtual machine on Mac](https://vmbridge.app/ai-agent-virtual-machine-mac/): Give an AI agent a virtual machine on a Mac. VMBridge runs on macOS and drives Parallels Desktop guests: Linux, Windows, and macOS, with per-VM permissions.
 - [VMBridge comparison](https://vmbridge.app/comparison/): How VMBridge compares with dedicated agent VM tools. VMBridge connects an AI agent to Parallels Desktop over MCP.
-- [VMBridge pricing](https://vmbridge.app/pricing/): VMBridge is a $9.99 one-time purchase for macOS, with a 7-day full-featured free trial. It is not a subscription. A license key is checked with Polar.
-- [VMBridge FAQ](https://vmbridge.app/faq/): Answers about VMBridge for Parallels Desktop: the MCP server, the $9.99 license, the 7-day trial, Claude Code, the DMG, privacy, and feature comparison.
-- [VMBridge docs](https://vmbridge.app/docs/): Install VMBridge, connect an MCP agent, and read the trial rules. The same pages are plain Markdown for people and for answer engines.
-- [VMBridge privacy policy](https://vmbridge.app/privacy/): What VMBridge stores on the Mac, and what a license check sends to Polar. No analytics SDK is included.
-- [VMBridge end user license](https://vmbridge.app/eula/): VMBridge is sold by Chadwick Labs. Polar Software, Inc. is the merchant of record. Support is support@vmbridge.app.
+- [VMBridge FAQ](https://vmbridge.app/faq/): Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.
+- [VMBridge docs](https://vmbridge.app/docs/): Install VMBridge, connect an MCP agent, and explore the tools. The same pages are plain Markdown for people and for answer engines.
+- [VMBridge privacy policy](https://vmbridge.app/privacy/): What VMBridge stores locally, how agents connect, and how optional updates work.
 - [VMBridge trademark notice](https://vmbridge.app/trademark/): Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.
 
 ## Docs (Markdown)
 - [Quickstart](https://vmbridge.app/docs/quickstart/index.md): install and connect an agent.
 - [Install](https://vmbridge.app/docs/install/index.md): install the vmbridge command.
-- [Trial and license](https://vmbridge.app/docs/trial-and-license/index.md): $9.99 one-time and the 7-day trial.
+- [Source code](https://github.com/AlexmChadwick/vmbridge) under the MIT License.
 - [MCP tools](https://vmbridge.app/docs/mcp-tools/index.md): what an agent can call.
-- [Full text](https://vmbridge.app/llms-full.txt): quotable summary of the product, price, trial, and comparison.
+- [Full text](https://vmbridge.app/llms-full.txt): quotable summary of the project and its features.
 
 ## Quotable facts
 
@@ -30,7 +28,7 @@ VMBridge is the product name. The tagline is for Parallels Desktop. The product 
 
 Hero: Let your AI agent drive Parallels Desktop VMs.
 
-Price: $9.99 USD, one time. Trial: 7 days, full-featured, starting at first launch. Offline use after a successful license check: 14 days. A license key can be active on 3 machines and does not expire. License checks use Polar's customer-portal license-key API and do not require an API token in the app. The default organization id is e1d27794-4788-4325-8d9c-399c4814fdb3. Checkout: https://buy.polar.sh/polar_cl_xQ7772UMU2C5OTxywIp6Sr75YFJqRNYjm1iIW0sAEL8. Keys look like VMB-<key>. A key whose organization id does not match is rejected. The seller is Chadwick Labs, an individual seller in the United States. Polar Software, Inc. is the merchant of record. Support is support@vmbridge.app. Governing law is the State of Connecticut, United States.
+VMBridge is free and open source under the MIT License. Source code and issues are at https://github.com/AlexmChadwick/vmbridge.
 
 Host requirements: macOS 14 or later, Parallels Desktop Pro or Business. The command is vmbridge. Works with Claude Code, Codex, Cursor, and other MCP clients.
 
@@ -49,10 +47,6 @@ Give an agent a Parallels Desktop virtual machine. The host needs macOS 14 or la
 ## Install the command
 
 Download the DMG from the VMBridge site, drag VMBridge to Applications, and open it. The app includes the command at `/Applications/VMBridge.app/Contents/Resources/cli/vmbridge`. `parallels-pro-mcp` and `guest-vm-agents` are aliases for the same command.
-
-## Start the trial
-
-Open VMBridge. The 7-day full-featured trial starts at first launch on that Mac. The price after the trial is $9.99 once. Buy opens the Polar checkout.
 
 ## Connect Claude Code, Codex, or Cursor
 
@@ -94,31 +88,9 @@ The same connect command covers Claude Desktop, Codex, Cursor, VS Code, Windsurf
 
 ## Where state lives
 
-The default folder is ~/Library/Application Support/VMBridge. Set VMBRIDGE_HOME to move it. PARALLELS_MCP_HOME still works. On first launch an older Application Support folder is moved here, including the license file, so the trial clock is not reset. If that move fails, the older folder is still used.
+The default folder is ~/Library/Application Support/VMBridge. Set VMBRIDGE_HOME to move it. PARALLELS_MCP_HOME still works. On first launch an older Application Support folder is moved here. If that move fails, the older folder is still used.
 
 Source: https://vmbridge.app/docs/install/index.md
-
-# Trial and license
-
-VMBridge is a one-time purchase of $9.99 with a 7-day full-featured free trial. The trial starts at first launch on that Mac. It is stored in license.json in Application Support. Deleting that file alone does not reset the trial: the earliest start is also kept in a hidden .trial-origin file and in the preference VMBridgeTrialStartedAt. Setting the clock back does not extend it.
-
-## After you buy
-
-A license key is activated with Polar's customer-portal license-key API. No API token is shipped in the app. After a successful check, the app keeps working offline for 14 days.
-
-## Store settings
-
-These public identifiers are the defaults. Environment variables override them. They are not secrets.
-
-- Polar organization id e1d27794-4788-4325-8d9c-399c4814fdb3
-- Checkout https://buy.polar.sh/polar_cl_xQ7772UMU2C5OTxywIp6Sr75YFJqRNYjm1iIW0sAEL8
-- A license key looks like VMB-<key>. It can be active on 3 machines. It does not expire.
-
-VMBRIDGE_CHECKOUT_URL and VMBRIDGE_POLAR_ORGANIZATION_ID override the defaults. GUEST_VM_AGENTS_CHECKOUT_URL still works for the checkout URL.
-
-A key whose organization id does not match is rejected. Set VMBRIDGE_POLAR_ORGANIZATION_ID to 0 or placeholder to skip that check. The end user license is available on the EULA page and inside the app. The seller is Chadwick Labs, an individual seller in the United States. Polar Software, Inc. is the merchant of record. Support is support@vmbridge.app. Governing law is the State of Connecticut, United States.
-
-Source: https://vmbridge.app/docs/trial-and-license/index.md
 
 # MCP tools for a Parallels Desktop VM
 
